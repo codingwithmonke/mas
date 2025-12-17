@@ -320,6 +320,28 @@ body { transition: background 0.5s, color 0.5s; }
             allow="fullscreen; autoplay; pointer-lock"></iframe>
     <button id="fullscreenBtn">Fullscreen</button>
   </div>
+  <h1>Ultraviolet Proxy</h1>
+
+
+<input id="url" placeholder="https://example.com" />
+<button onclick="go()">Go</button>
+
+
+<script>
+if ('serviceWorker' in navigator) {
+navigator.serviceWorker.register('/sw.js', { scope: '/' });
+}
+
+
+function go() {
+const url = document.getElementById('url').value;
+location.href = __uv$config.prefix + __uv$config.encodeUrl(url);
+}
+</script>
+
+
+<script src="/uv.bundle.js"></script>
+<script src="/uv.config.js"></script>
 
   <div class="apps">
     <div class="app-container" data-app="roblox">
